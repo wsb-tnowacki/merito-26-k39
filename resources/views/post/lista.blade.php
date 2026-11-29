@@ -23,7 +23,8 @@
     <tbody>
         @isset($posty)
             @if ($posty->count())
-            @php($lp=1)
+            {{-- @php($lp=1) --}}
+            @php($lp=$posty->firstItem())
                 @foreach ($posty as $post)
                 <tr>
                     <th scope="row" class="border border-gray-300 px-4 py-2">{{$lp++}} id({{$post['id']}})</th>
@@ -55,4 +56,7 @@
         @endisset
     </tbody>
 </table>
+@isset($posty)
+        {{ $posty->onEachSide(1)->links() }}
+@endisset
 @endsection
