@@ -43,8 +43,11 @@
     <div class="text-red-400 font-bold">{{$message}} </div>
 @enderror
         </div>
-        <div class="flex items-center justify-between">
+        <div class="flex items-center gap-x-2">
             <button type="submit" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline">Dodaj post</button>
+        <a href="{{route('post.index')}}">
+            <button type="button" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline">Powrót do listy</button>
+        </a>
         </div>
     </form>
 </div>

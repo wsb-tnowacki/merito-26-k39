@@ -14,7 +14,8 @@ class PostController extends Controller
      */
     public function index()
     {
-       //
+        $posty = Post::all();
+        return view('post.lista', compact('posty'));
     }
 
     /**
@@ -42,7 +43,15 @@ class PostController extends Controller
             'email' => 'required|max:200|min:5|email:dns,rfc',
             'tresc' => 'required|min:6'
         ]); */
-        dd(request());
+        //dd(request());
+        $post = new Post();
+        /* $post->tytul = request('tytul');
+        $post->autor = $request['autor'];
+        $post->email = request('email');
+        $post->tresc = request('tresc');
+        $post->save(); */
+        $post->create($request->all());
+        return redirect(route('post.index'))->with('message', 'Dodano pooprawnie posta');
     }
 
     /**
@@ -50,7 +59,7 @@ class PostController extends Controller
      */
     public function show(Post $post)
     {
-        return $post;
+        return view('post.post',compact('post'));
     }
 
     /**
@@ -58,7 +67,7 @@ class PostController extends Controller
      */
     public function edit(Post $post)
     {
-        //
+        return view('post.zmien',compact('post'));
     }
 
     /**
@@ -66,7 +75,8 @@ class PostController extends Controller
      */
     public function update(PostRequest $request, Post $post)
     {
-        //
+        $post->update($request->all());
+        return redirect(route('post.index'))->with('message', 'Zmieniono pooprawnie post');
     }
 
     /**
@@ -74,6 +84,7 @@ class PostController extends Controller
      */
     public function destroy(Post $post)
     {
-        //
+        $post->delete();
+        return redirect(route('post.index'))->with('message', 'Usunięto pooprawnie post')->with('color','red');
     }
 }
