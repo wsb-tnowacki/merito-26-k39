@@ -25,12 +25,12 @@ class PostRequest extends FormRequest
     {
         return [
             'tytul' => 'required|max:200|min:3',
-            'autor' => [
-                'required', 
-                'max:100', 
-                'min:2'
-                ],
-            'email' => 'required|max:200|min:5|email:dns,rfc',
+            // 'autor' => [
+            //     'required', 
+            //     'max:100', 
+            //     'min:2'
+            //     ],
+            // 'email' => 'required|max:200|min:5|email:dns,rfc',
             'tresc' => 'required|min:6'
         ];
     }

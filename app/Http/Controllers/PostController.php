@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\PostRequest;
 use App\Models\Post;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class PostController extends Controller
 {
@@ -51,6 +52,7 @@ class PostController extends Controller
         $post->email = request('email');
         $post->tresc = request('tresc');
         $post->save(); */
+        $request->merge(['user_id' => Auth::user()->id]);
         $post->create($request->all());
         return redirect(route('post.index'))->with('message', 'Dodano pooprawnie posta');
     }
@@ -76,7 +78,11 @@ class PostController extends Controller
      */
     public function update(PostRequest $request, Post $post)
     {
-        $post->update($request->all());
+        
+        // $post->update($request->all());
+        $dane = $request->all();
+        $dane['user_id'] = Auth::user()->id;
+        $post->update($dane);
         return redirect(route('post.index'))->with('message', 'Zmieniono pooprawnie post');
     }
 
