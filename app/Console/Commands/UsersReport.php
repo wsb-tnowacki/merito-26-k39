@@ -12,7 +12,10 @@ class UsersReport extends Command
      *
      * @var string
      */
-    protected $signature = 'users:report {--limit= : Maksymalna liczba wyświetlanych użytkowników} {--sort=asc : Kierunek sortowania (asc lub desc)}';
+    protected $signature = 'users:report 
+    {--limit= : Maksymalna liczba wyświetlanych użytkowników} 
+    {--sort=asc : Kierunek sortowania (asc lub desc)}
+    {--by=id : Kolumna sortowania (id, name, email)}';
 
     /**
      * The console command description.
@@ -27,14 +30,26 @@ class UsersReport extends Command
     public function handle()
     {
         $limit = $this->option('limit');
+        if ($limit !== null &&
+        (filter_var($limit, FILTER_VALIDATE_INT) === false || (int) $limit < 1)) {
+        $this->error('Limit musi być dodatnią liczbą calkowitą!');
+        return self::FAILURE;
+    }
         $sort = strtolower($this->option('sort'));
         if (!in_array($sort, ['asc', 'desc'])){
             $this->error('Sortowanie musi mieć wartość asc lub desc!');
             return self::FAILURE;
         }
+        $by = $this->option('by');
+
+        if (!in_array($by, ['id', 'name', 'email'])) {
+            $this->error('Nieprawidlowa kolumna sortowania!');
+            return self::FAILURE;
+        }
+
         $this->info('RAPORT UŻYTKOWNIKÓW');
         $this->line('Liczba użytkowników: '.User::count());
-        $query = User::select('id','name','email')->orderBy('id', $sort);
+        $query = User::select('id','name','email')->orderBy($by, $sort);
         if ($limit !== null) {
             $query->limit((int) $limit);
         }
