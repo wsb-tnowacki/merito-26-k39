@@ -34,7 +34,7 @@ class PostRequest extends FormRequest
             'tresc' => 'required|min:6'
         ];
     }
-    #[Override]
+    /* #[Override]
     public function messages(): array
     {
         return [
@@ -43,5 +43,5 @@ class PostRequest extends FormRequest
             'max' => "Maksymalna liczba znaków to :max",
             'email' => "Podaj prawidłowy email"
         ];
-    }
+    } */
 }

@@ -57,6 +57,8 @@
     </tbody>
 </table>
 @isset($posty)
-        {{ $posty->onEachSide(1)->links() }}
+<div class=" py-2">
+    {{ $posty->onEachSide(1)->links() }}
+</div>
 @endisset
 @endsection
